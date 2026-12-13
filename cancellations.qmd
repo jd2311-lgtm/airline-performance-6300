@@ -1,0 +1,209 @@
+
+---
+title: "Flight Cancellations"
+subtitle: "Understanding Flight Disruptions in June 2024"
+jupyter: python3
+---
+
+## How Common Were Flight Cancellations?
+
+Flight cancellations can disrupt travel plans and
+create additional operational challenges for airlines.
+
+We begin by examining the overall cancellation rate
+among flights recorded in June 2024.
+
+```{python}
+#| echo: false
+#| fig-cap: "Share of canceled and non-canceled flights"
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+q6a = pd.read_csv("data/Q6a.csv")
+q6a.columns = q6a.columns.str.strip().str.lstrip("#").str.strip()
+
+cancelled = int(q6a["Total_Cancelled_Flights"].iloc[0])
+total = 611132
+not_cancelled = total - cancelled
+cancellation_rate = cancelled / total * 100
+
+fig, ax = plt.subplots(figsize=(7, 4))
+
+ax.barh(
+    ["Flight status"],
+    [not_cancelled],
+    label="Not canceled",
+    color="#3976A8"
+)
+
+ax.barh(
+    ["Flight status"],
+    [cancelled],
+    left=[not_cancelled],
+    label="Canceled",
+    color="#D97757"
+)
+
+ax.set_xlim(0, total)
+ax.set_xlabel("Number of Flights")
+ax.set_title("Cancellation Rate — June 2024")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2)
+
+ax.text(
+    total / 2,
+    0,
+    f"{cancellation_rate:.2f}% canceled",
+    ha="center",
+    va="center",
+    color="white",
+    fontweight="bold",
+    bbox=dict(facecolor="#253B53", edgecolor="none", pad=6)
+)
+
+ax.spines[["top", "right", "left"]].set_visible(False)
+plt.tight_layout()
+plt.show()
+```
+
+**Key finding:** Of 611,132 flight records, 7,876
+were canceled, representing approximately **1.29%**
+of all recorded flights.
+
+Although cancellations account for a relatively small
+share of total flights, they can still represent
+substantial disruption for passengers.
+
+## What Were the Most Common Cancellation Reasons?
+
+The following analysis identifies the most frequent
+cancellation reason at each departure airport.
+
+```{python}
+#| echo: false
+#| fig-cap: "Distribution of leading cancellation reasons across airports"
+
+q6b = pd.read_csv("data/Q6b.csv")
+q6b.columns = q6b.columns.str.strip().str.lstrip("#").str.strip()
+
+q6b["Airport_Name"] = (
+    q6b["Airport_Name"]
+    .astype(str)
+    .str.strip(" '")
+)
+
+q6b["Cancellation_Reason"] = (
+    q6b["Cancellation_Reason"]
+    .astype(str)
+    .str.strip(" '")
+)
+
+q6b["Cancellation_Count"] = pd.to_numeric(
+    q6b["Cancellation_Count"],
+    errors="raise"
+)
+
+reason_counts = (
+    q6b["Cancellation_Reason"]
+    .value_counts()
+    .sort_values()
+)
+
+fig, ax = plt.subplots(figsize=(9, 5))
+
+reason_counts.plot.barh(
+    ax=ax,
+    color="#3976A8"
+)
+
+ax.set_title("Most Frequent Cancellation Reason by Airport")
+ax.set_xlabel("Number of Airports")
+ax.set_ylabel("Leading Cancellation Reason")
+
+for i, value in enumerate(reason_counts):
+    ax.text(value + 1, i, str(value), va="center")
+
+ax.set_xlim(0, reason_counts.max() * 1.15)
+ax.spines[["top", "right"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+This chart shows how many airports had each reason
+as their most frequently recorded cancellation cause.
+
+It does not represent the total number of cancellations
+attributed to each cause nationwide.
+
+## Which Airports Had the Most Cancellations for Their Leading Reason?
+
+```{python}
+#| echo: false
+#| fig-cap: "Top 15 airports by cancellations attributed to their leading reason"
+
+top_airports = (
+    q6b.sort_values("Cancellation_Count", ascending=False)
+    .head(15)
+    .sort_values("Cancellation_Count")
+)
+
+fig, ax = plt.subplots(figsize=(11, 7))
+
+bars = ax.barh(
+    top_airports["Airport_Name"],
+    top_airports["Cancellation_Count"],
+    color="#D97757"
+)
+
+ax.bar_label(bars, padding=3)
+
+ax.set_xlim(
+    0,
+    top_airports["Cancellation_Count"].max() * 1.15
+)
+
+ax.set_xlabel("Number of Cancellations")
+ax.set_ylabel("Departure Airport")
+ax.set_title(
+    "Top 15 Airports by Their Leading Cancellation Reason"
+)
+
+ax.spines[["top", "right"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Airport-Level Cancellation Details
+
+```{python}
+#| echo: false
+
+display(
+    q6b.sort_values(
+        "Cancellation_Count",
+        ascending=False
+    ).head(20).reset_index(drop=True)
+)
+```
+
+## Interpretation and Limitations
+
+The airport-level results reveal differences in the
+most frequently recorded cancellation reasons.
+
+However, several limitations should be considered:
+
+- The analysis covers June 2024 only.
+- Airports differ substantially in flight volume.
+- Q6b identifies only the leading reason for each airport.
+- Cancellation counts should not be interpreted as
+  cancellation rates without considering total flights.
+- The results describe recorded cancellation reasons,
+  not necessarily the underlying causes of disruption.
+
+## Data Source
+
+U.S. Bureau of Transportation Statistics,
+Airline On-Time Performance, June 2024.

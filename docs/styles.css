@@ -1,0 +1,282 @@
+/* =========================================
+   Flying on Time? — Editorial Design System
+   ========================================= */
+
+:root {
+    --navy: #162C40;
+    --teal: #137D78;
+    --teal-light: #E9F4F1;
+    --muted: #607582;
+    --background: #FAFBFA;
+    --border: #E1E8E7;
+    --accent: #C96A52;
+}
+
+/* Global typography */
+
+body {
+    background-color: var(--background);
+    color: var(--navy);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+#quarto-content {
+    padding-top: 1rem;
+}
+
+main.content {
+    max-width: 900px;
+}
+
+p {
+    color: #405563;
+    line-height: 1.85;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+h1.title {
+    font-size: clamp(2.3rem, 5vw, 3.7rem);
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+}
+
+.subtitle,
+p.subtitle {
+    color: var(--muted);
+    font-size: 1.15rem;
+    font-weight: 400;
+}
+
+h2 {
+    margin-top: 3rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border);
+}
+
+h3 {
+    margin-top: 2rem;
+}
+
+/* Navigation */
+
+.navbar {
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 14px rgba(20, 44, 64, 0.03);
+}
+
+.navbar-brand {
+    font-weight: 750;
+    letter-spacing: -0.03em;
+}
+
+.navbar .nav-link {
+    font-size: 0.93rem;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--teal) !important;
+}
+
+/* Links */
+
+a {
+    color: var(--teal);
+}
+
+a:hover {
+    color: #0D5F5A;
+}
+
+/* Homepage hero */
+
+.hero {
+    padding: 3.6rem 2.8rem;
+    background: linear-gradient(135deg, #EAF4F0 0%, #F7F9F7 70%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin: 1.5rem 0 2.5rem;
+}
+
+.hero .eyebrow {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4.3rem);
+    margin: 0.7rem 0;
+}
+
+.hero .hero-description {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 650px;
+}
+
+/* KPI cards */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.kpi-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.6rem;
+    box-shadow: 0 4px 18px rgba(20, 44, 64, 0.03);
+}
+
+.kpi-value {
+    color: var(--navy);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.kpi-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+}
+
+/* Section navigation cards */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.story-card {
+    display: block;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.story-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(20, 44, 64, 0.08);
+}
+
+.story-number {
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.story-card h3 {
+    margin: 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.story-card p {
+    font-size: 0.88rem;
+    margin-bottom: 0;
+}
+
+/* Figures */
+
+.quarto-figure {
+    margin: 2.5rem 0;
+}
+
+.quarto-figure img,
+.cell-output-display img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+figcaption,
+.figure-caption {
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+/* Tables */
+
+table {
+    font-size: 0.92rem;
+}
+
+table thead {
+    background: var(--teal-light);
+}
+
+table th {
+    color: var(--navy);
+    font-weight: 650;
+}
+
+table td,
+table th {
+    padding: 0.7rem 0.9rem !important;
+}
+
+/* Highlighted insights */
+
+.insight {
+    background: var(--teal-light);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 1.3rem 1.6rem;
+    margin: 1.8rem 0;
+}
+
+.insight p:last-child {
+    margin-bottom: 0;
+}
+
+/* Footer */
+
+.nav-footer {
+    border-top: 1px solid var(--border);
+    background: white;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 2.2rem 1.4rem;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main.content {
+        padding-left: 0.8rem;
+        padding-right: 0.8rem;
+    }
+}

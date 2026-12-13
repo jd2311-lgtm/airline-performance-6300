@@ -1,0 +1,291 @@
+
+---
+title: "Daily Flight Patterns"
+subtitle: "When Is U.S. Air Travel the Busiest?"
+jupyter: python3
+---
+
+## Introduction
+
+Airline schedules and flight activity vary throughout the week. Understanding these patterns helps reveal when airports and airlines handle the greatest flight volumes.
+
+Using U.S. airline on-time performance data from June 2024, this analysis examines:
+
+1. Which days of the week recorded the most flights?
+2. How did daily flight volume change throughout June?
+3. What patterns become visible through a three-day moving average?
+
+## 1. Which Day of the Week Is the Busiest?
+
+We first rank weekdays by the total number of flights recorded in June 2024.
+
+```{python}
+#| echo: false
+#| fig-cap: "Total flight records by weekday, June 2024"
+#| warning: false
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load Q3
+q3 = pd.read_csv("data/Q3.csv")
+
+# Clean column names
+q3.columns = (
+    q3.columns.str.strip()
+    .str.lstrip("#")
+    .str.strip()
+)
+
+# Clean string values
+q3["Day_of_Week"] = (
+    q3["Day_of_Week"]
+    .astype(str)
+    .str.strip(" '\"")
+)
+
+# Convert numeric columns
+q3["Total_Flights"] = pd.to_numeric(
+    q3["Total_Flights"].astype(str).str.strip(" '\""),
+    errors="raise"
+)
+
+q3["Flight_Rank"] = pd.to_numeric(
+    q3["Flight_Rank"].astype(str).str.strip(" '\""),
+    errors="raise"
+)
+
+# Sort so the busiest weekday appears at the top
+q3_plot = q3.sort_values("Total_Flights")
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+bars = ax.barh(
+    q3_plot["Day_of_Week"],
+    q3_plot["Total_Flights"],
+    color="#3976A8"
+)
+
+ax.bar_label(bars, padding=4, fmt="%.0f")
+
+ax.set_xlim(0, q3_plot["Total_Flights"].max() * 1.17)
+ax.set_xlabel("Total Number of Flights")
+ax.set_ylabel("")
+ax.set_title("Flight Volume by Day of the Week")
+
+ax.spines[["top", "right"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Key Finding: Weekend Flight Activity
+
+```{python}
+#| echo: false
+
+busiest = q3.loc[q3["Total_Flights"].idxmax()]
+quietest = q3.loc[q3["Total_Flights"].idxmin()]
+
+print(
+    f"{busiest['Day_of_Week']} ranked first with "
+    f"{busiest['Total_Flights']:,.0f} flights."
+)
+
+print(
+    f"{quietest['Day_of_Week']} recorded the fewest flights, "
+    f"with {quietest['Total_Flights']:,.0f} flights."
+)
+```
+
+Sunday recorded the highest total flight volume in June 2024, with **103,503 flights**, followed by Saturday with **93,728 flights**.
+
+However, these totals require careful interpretation. June 2024 contained five Saturdays and five Sundays, compared with four occurrences of most weekdays. Consequently, the higher weekend totals may partly reflect the number of calendar occurrences rather than consistently greater daily flight activity.
+
+To investigate this distinction, we can normalize flight totals by the number of occurrences of each weekday.
+
+## 2. Average Flights per Calendar Weekday
+
+```{python}
+#| echo: false
+#| fig-cap: "Average number of flights per occurrence of each weekday"
+
+# Count calendar occurrences for each weekday
+dates = pd.date_range("2024-06-01", "2024-06-30")
+
+weekday_occurrences = (
+    dates.day_name()
+    .value_counts()
+)
+
+q3["Days_in_Month"] = (
+    q3["Day_of_Week"].map(weekday_occurrences)
+)
+
+q3["Avg_Flights_Per_Day"] = (
+    q3["Total_Flights"] / q3["Days_in_Month"]
+)
+
+q3_normalized = q3.sort_values("Avg_Flights_Per_Day")
+
+fig, ax = plt.subplots(figsize=(10, 5))
+
+bars = ax.barh(
+    q3_normalized["Day_of_Week"],
+    q3_normalized["Avg_Flights_Per_Day"],
+    color="#4C9A86"
+)
+
+ax.bar_label(bars, padding=4, fmt="%.0f")
+
+ax.set_xlim(
+    0,
+    q3_normalized["Avg_Flights_Per_Day"].max() * 1.17
+)
+
+ax.set_xlabel("Average Flights per Calendar Day")
+ax.set_ylabel("")
+ax.set_title("Flight Volume Adjusted for Weekday Frequency")
+
+ax.spines[["top", "right"]].set_visible(False)
+
+plt.tight_layout()
+plt.show()
+```
+
+### Why This Adjustment Matters
+
+The first chart answers the assignment question by ranking total flights by weekday. The normalized chart provides a complementary perspective by accounting for differences in how many times each weekday occurred during June.
+
+This distinction helps separate the effect of calendar structure from differences in typical daily flight volume.
+
+## 3. How Did Flight Volume Change Throughout June?
+
+We next examine daily flight volume and its three-day moving average.
+
+A moving average smooths short-term fluctuations and makes underlying patterns easier to interpret.
+
+```{python}
+#| echo: false
+#| fig-cap: "Daily flights and three-day moving average, June 2024"
+#| warning: false
+
+# Load Q7
+q7 = pd.read_csv("data/Q7.csv")
+
+# Clean column names
+q7.columns = (
+    q7.columns.str.strip()
+    .str.lstrip("#")
+    .str.strip()
+)
+
+# Clean date values
+q7["FlightDate"] = (
+    q7["FlightDate"]
+    .astype(str)
+    .str.strip(" '\"")
+)
+
+q7["FlightDate"] = pd.to_datetime(
+    q7["FlightDate"],
+    errors="raise"
+)
+
+# Convert numeric columns
+for col in ["Total_Flights", "Three_Day_Moving_Avg"]:
+    q7[col] = pd.to_numeric(
+        q7[col].astype(str).str.strip(" '\""),
+        errors="raise"
+    )
+
+q7 = q7.sort_values("FlightDate")
+
+fig, ax = plt.subplots(figsize=(12, 5))
+
+ax.plot(
+    q7["FlightDate"],
+    q7["Total_Flights"],
+    label="Daily Flights",
+    color="#A7B8C8",
+    linewidth=1.8,
+    marker="o",
+    markersize=4
+)
+
+ax.plot(
+    q7["FlightDate"],
+    q7["Three_Day_Moving_Avg"],
+    label="3-Day Moving Average",
+    color="#246A99",
+    linewidth=3
+)
+
+ax.set_title("Daily Flight Volume in June 2024")
+ax.set_xlabel("Date")
+ax.set_ylabel("Number of Flights")
+
+ax.legend(frameon=False)
+ax.grid(axis="y", alpha=0.2)
+
+ax.spines[["top", "right"]].set_visible(False)
+
+fig.autofmt_xdate()
+plt.tight_layout()
+plt.show()
+```
+
+### Peak and Lowest-Volume Days
+
+```{python}
+#| echo: false
+
+peak = q7.loc[q7["Total_Flights"].idxmax()]
+low = q7.loc[q7["Total_Flights"].idxmin()]
+
+print(
+    f"Highest flight volume: "
+    f"{peak['FlightDate']:%B %d, %Y}, "
+    f"with {peak['Total_Flights']:,.0f} flights."
+)
+
+print(
+    f"Lowest flight volume: "
+    f"{low['FlightDate']:%B %d, %Y}, "
+    f"with {low['Total_Flights']:,.0f} flights."
+)
+```
+
+## 4. Understanding the Three-Day Moving Average
+
+The moving average was calculated in MySQL using a window function:
+
+```sql
+AVG(Total_Flights) OVER (
+    ORDER BY FlightDate
+    ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+)
+```
+
+Each result represents the average number of flights for the current day and the preceding two days.
+
+For the first two dates in the dataset, the average uses only available observations.
+
+The moving average helps identify broader fluctuations in flight activity without being overly influenced by individual daily changes.
+
+## 5. Discussion and Limitations
+
+Several important considerations influence the interpretation of these findings.
+
+- **Calendar effects:** Different weekdays appear a different number of times within June 2024.
+- **Limited observation period:** A single month cannot establish long-term seasonal trends.
+- **Flight records versus passengers:** The analysis counts flights, not individual travelers.
+- **Moving average limitations:** Smoothing can obscure sudden changes in daily flight activity.
+
+Overall, weekday comparisons and moving-average analysis provide complementary perspectives on how flight activity varies across the month.
+
+## Data Source
+
+U.S. Bureau of Transportation Statistics (BTS), Airline On-Time Performance Dataset, June 2024.
+
+Analysis performed using Amazon RDS MySQL, SQL window functions, Python, pandas, Matplotlib, and Quarto.

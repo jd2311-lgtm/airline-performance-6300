@@ -1,0 +1,153 @@
+
+---
+title: "Overview"
+title-block-banner: false
+toc: false
+author: "Jessica Dong"
+---
+
+::: {.hero}
+
+<div class="eyebrow">AVIATION DATA STORIES / JUNE 2024</div>
+
+# Flying on Time?
+
+<div class="hero-description">
+What makes a flight late? A data-driven exploration
+of airline delays, airport performance, cancellations,
+and daily flight patterns across the United States.
+</div>
+
+:::
+
+<div class="kpi-grid">
+<div class="kpi-card">
+<div class="kpi-value">611,132</div>
+<div class="kpi-label">Flight records analyzed</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-value">16.95 min</div>
+<div class="kpi-label">Average departure delay</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-value">1.29%</div>
+<div class="kpi-label">Flight cancellation rate</div>
+</div>
+</div>
+
+## Behind Every Flight Is a Data Story
+
+Every day, thousands of flights connect cities across
+the United States. Yet flight performance is far
+from uniform.
+
+Some airlines experience exceptionally long delays.
+Certain airports face greater departure disruptions,
+while cancellations and daily scheduling patterns
+add further complexity.
+
+Using **611,132 flight records from June 2024**,
+this project explores these patterns through SQL
+analysis and data visualization.
+
+Rather than simply identifying the largest numbers,
+the goal is to understand what these metrics reveal
+and where their interpretation requires caution.
+
+## Four Questions, One Story
+
+
+## Four Questions, One Story
+
+```{=html}
+<div class="story-grid">
+
+  <a class="story-card" href="airlines.html">
+    <div class="story-number">01 / AIRLINES</div>
+    <h3>How Late Can a Flight Be?</h3>
+    <p>Comparing extreme departure delays and early departures across airlines.</p>
+  </a>
+
+  <a class="story-card" href="airports.html">
+    <div class="story-number">02 / AIRPORTS</div>
+    <h3>Where Do Delays Concentrate?</h3>
+    <p>Examining the airports with the highest average departure delays.</p>
+  </a>
+
+  <a class="story-card" href="cancellations.html">
+    <div class="story-number">03 / CANCELLATIONS</div>
+    <h3>Why Do Flights Get Canceled?</h3>
+    <p>Exploring cancellation patterns and the most frequently reported reasons.</p>
+  </a>
+
+  <a class="story-card" href="daily-trends.html">
+    <div class="story-number">04 / DAILY PATTERNS</div>
+    <h3>When Is the Sky Busiest?</h3>
+    <p>Investigating weekday activity and three-day moving averages.</p>
+  </a>
+
+</div>
+```
+
+## A Few Numbers Worth Exploring
+
+<div class="insight">
+
+**7,876 flights were canceled in June 2024.**
+
+Although cancellations represented only 1.29% of
+recorded flights, understanding where and why they
+occurred provides important operational context.
+
+</div>
+
+<div class="insight">
+
+**Sunday had the highest monthly flight count.**
+
+However, June 2024 contained five Sundays and five
+Saturdays. Adjusting for the number of calendar
+occurrences provides a more meaningful comparison
+of typical daily flight activity.
+
+</div>
+
+## From Raw Data to Insights
+
+The project combines cloud database infrastructure,
+SQL analysis, and reproducible data visualization.
+
+**Data pipeline:**
+
+1. Download flight records from the Bureau of
+   Transportation Statistics.
+2. Upload the dataset to Amazon EC2.
+3. Import the fact table into Amazon RDS MySQL.
+4. Join airline, airport, weekday, and cancellation
+   dimension tables.
+5. Preserve missing numeric values and validate
+   data quality.
+6. Analyze the records using SQL aggregations,
+   common table expressions, and window functions.
+7. Visualize findings using Python and Quarto.
+
+## Data and Methodology
+
+**Source:** U.S. Bureau of Transportation Statistics,
+Airline On-Time Performance Dataset.
+
+**Period:** June 1–30, 2024.
+
+**Observations:** 611,132 flight records.
+
+**Technologies:** AWS EC2, Amazon RDS, MySQL,
+Python, pandas, Matplotlib, and Quarto.
+
+**Important limitation:** This project describes
+flight performance during one month. The findings
+should not be interpreted as long-term airline
+rankings or causal explanations for delays.
+
+---
+
+*Built as a Data Science & Analytics project.*

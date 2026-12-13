@@ -1,0 +1,121 @@
+---
+title: "Airline Performance"
+subtitle: "Extreme Departure Delays and Early Departures"
+jupyter: python3
+---
+
+## Which Airlines Experienced the Longest Departure Delays?
+
+This analysis examines the maximum departure delay recorded by
+each airline in June 2024. Rather than describing a typical
+flight, this metric captures the most extreme delay experienced
+by each carrier.
+
+```{python}
+#| echo: false
+#| fig-cap: "Maximum departure delay by airline, June 2024"
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+q1 = pd.read_csv("data/Q1.csv")
+
+q1.columns = q1.columns.str.strip()
+q1 = q1.rename(columns={
+    "# airline_name": "Airline_Name",
+    "Max_Departure_Deply": "Max_Departure_Delay"
+})
+
+q1["Airline_Name"] = (
+    q1["Airline_Name"]
+    .astype(str)
+    .str.strip(" '")
+    .str.replace(r": [A-Z0-9]{2}$", "", regex=True)
+)
+
+q1["Max_Departure_Delay"] = pd.to_numeric(
+    q1["Max_Departure_Delay"]
+    .astype(str).str.strip(" '"),
+    errors="raise"
+)
+
+q1 = q1.sort_values("Max_Departure_Delay")
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.barh(q1["Airline_Name"], q1["Max_Departure_Delay"])
+
+ax.set_xlabel("Maximum Departure Delay (minutes)")
+ax.set_ylabel("Airline")
+ax.set_title("Maximum Recorded Departure Delay by Airline")
+
+plt.tight_layout()
+plt.show()
+```
+
+## Which Airlines Had the Earliest Departures?
+
+A negative departure delay indicates that a flight departed
+earlier than its scheduled departure time.
+
+We compare the maximum number of minutes that flights
+departed early across airlines.
+
+```{python}
+#| echo: false
+#| fig-cap: "Maximum early departure by airline, June 2024"
+
+q2 = pd.read_csv("data/Q2.csv")
+
+q2.columns = q2.columns.str.strip()
+q2 = q2.rename(columns={"# Airline_Name": "Airline_Name"})
+
+q2["Airline_Name"] = (
+    q2["Airline_Name"]
+    .astype(str)
+    .str.strip(" '")
+    .str.replace(r": [A-Z0-9]{2}$", "", regex=True)
+)
+
+q2["Max_Early_Departure_Minutes"] = pd.to_numeric(
+    q2["Max_Early_Departure_Minutes"].astype(str).str.strip(" '"), errors="raise"
+)
+
+q2 = q2.sort_values("Max_Early_Departure_Minutes")
+
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.barh(q2["Airline_Name"], q2["Max_Early_Departure_Minutes"])
+
+ax.set_xlabel("Maximum Early Departure (minutes)")
+ax.set_ylabel("Airline")
+ax.set_title("Largest Recorded Early Departure by Airline")
+
+plt.tight_layout()
+plt.show()
+```
+
+## Key Takeaways
+
+The two charts illustrate the extremes of departure
+performance across airlines.
+
+Maximum departure delays highlight unusually severe
+disruptions, while maximum early departures show the
+largest instances of flights leaving ahead of schedule.
+
+However, these metrics reflect individual extreme events,
+not average airline performance. A single flight can
+significantly influence the maximum value, so these
+results should not be interpreted as an overall measure
+of airline reliability.
+
+## Data and Methodology
+
+**Dataset:** U.S. Airline On-Time Performance, June 2024.
+
+**Source:** U.S. Bureau of Transportation Statistics.
+
+**Methods:** SQL aggregation, airline dimension table joins,
+and Python visualization.
+
+Missing departure delays were retained as NULL values
+and excluded from maximum and minimum calculations.

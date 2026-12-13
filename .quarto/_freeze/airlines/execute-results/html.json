@@ -1,0 +1,12 @@
+{
+  "hash": "b907ecc298f2e57319b622eadd2b0235",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Airline Performance\"\nsubtitle: \"Extreme Departure Delays and Early Departures\"\njupyter: python3\n---\n\n## Which Airlines Experienced the Longest Departure Delays?\n\nThis analysis examines the maximum departure delay recorded by\neach airline in June 2024. Rather than describing a typical\nflight, this metric captures the most extreme delay experienced\nby each carrier.\n\n::: {#cb8b17e1 .cell execution_count=1}\n\n::: {.cell-output .cell-output-display}\n![Maximum departure delay by airline, June 2024](airlines_files/figure-html/cell-2-output-1.png){width=949 height=564}\n:::\n:::\n\n\n## Which Airlines Had the Earliest Departures?\n\nA negative departure delay indicates that a flight departed\nearlier than its scheduled departure time.\n\nWe compare the maximum number of minutes that flights\ndeparted early across airlines.\n\n::: {#94812290 .cell execution_count=2}\n\n::: {.cell-output .cell-output-display}\n![Maximum early departure by airline, June 2024](airlines_files/figure-html/cell-3-output-1.png){width=949 height=564}\n:::\n:::\n\n\n## Key Takeaways\n\nThe two charts illustrate the extremes of departure\nperformance across airlines.\n\nMaximum departure delays highlight unusually severe\ndisruptions, while maximum early departures show the\nlargest instances of flights leaving ahead of schedule.\n\nHowever, these metrics reflect individual extreme events,\nnot average airline performance. A single flight can\nsignificantly influence the maximum value, so these\nresults should not be interpreted as an overall measure\nof airline reliability.\n\n## Data and Methodology\n\n**Dataset:** U.S. Airline On-Time Performance, June 2024.\n\n**Source:** U.S. Bureau of Transportation Statistics.\n\n**Methods:** SQL aggregation, airline dimension table joins,\nand Python visualization.\n\nMissing departure delays were retained as NULL values\nand excluded from maximum and minimum calculations.\n\n",
+    "supporting": [
+      "airlines_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

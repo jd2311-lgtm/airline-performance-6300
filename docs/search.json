@@ -1,0 +1,219 @@
+[
+  {
+    "objectID": "airlines.html",
+    "href": "airlines.html",
+    "title": "Airline Performance",
+    "section": "",
+    "text": "This analysis examines the maximum departure delay recorded by each airline in June 2024. Rather than describing a typical flight, this metric captures the most extreme delay experienced by each carrier.\n\n\n\n\n\nMaximum departure delay by airline, June 2024"
+  },
+  {
+    "objectID": "airlines.html#which-airlines-experienced-the-longest-departure-delays",
+    "href": "airlines.html#which-airlines-experienced-the-longest-departure-delays",
+    "title": "Airline Performance",
+    "section": "",
+    "text": "This analysis examines the maximum departure delay recorded by each airline in June 2024. Rather than describing a typical flight, this metric captures the most extreme delay experienced by each carrier.\n\n\n\n\n\nMaximum departure delay by airline, June 2024"
+  },
+  {
+    "objectID": "airlines.html#which-airlines-had-the-earliest-departures",
+    "href": "airlines.html#which-airlines-had-the-earliest-departures",
+    "title": "Airline Performance",
+    "section": "Which Airlines Had the Earliest Departures?",
+    "text": "Which Airlines Had the Earliest Departures?\nA negative departure delay indicates that a flight departed earlier than its scheduled departure time.\nWe compare the maximum number of minutes that flights departed early across airlines.\n\n\n\n\n\nMaximum early departure by airline, June 2024"
+  },
+  {
+    "objectID": "airlines.html#key-takeaways",
+    "href": "airlines.html#key-takeaways",
+    "title": "Airline Performance",
+    "section": "Key Takeaways",
+    "text": "Key Takeaways\nThe two charts illustrate the extremes of departure performance across airlines.\nMaximum departure delays highlight unusually severe disruptions, while maximum early departures show the largest instances of flights leaving ahead of schedule.\nHowever, these metrics reflect individual extreme events, not average airline performance. A single flight can significantly influence the maximum value, so these results should not be interpreted as an overall measure of airline reliability."
+  },
+  {
+    "objectID": "airlines.html#data-and-methodology",
+    "href": "airlines.html#data-and-methodology",
+    "title": "Airline Performance",
+    "section": "Data and Methodology",
+    "text": "Data and Methodology\nDataset: U.S. Airline On-Time Performance, June 2024.\nSource: U.S. Bureau of Transportation Statistics.\nMethods: SQL aggregation, airline dimension table joins, and Python visualization.\nMissing departure delays were retained as NULL values and excluded from maximum and minimum calculations."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Overview",
+    "section": "",
+    "text": "AVIATION DATA STORIES / JUNE 2024\n\n\n\n\nWhat makes a flight late? A data-driven exploration of airline delays, airport performance, cancellations, and daily flight patterns across the United States."
+  },
+  {
+    "objectID": "index.html#behind-every-flight-is-a-data-story",
+    "href": "index.html#behind-every-flight-is-a-data-story",
+    "title": "Overview",
+    "section": "Behind Every Flight Is a Data Story",
+    "text": "Behind Every Flight Is a Data Story\nEvery day, thousands of flights connect cities across the United States. Yet flight performance is far from uniform.\nSome airlines experience exceptionally long delays. Certain airports face greater departure disruptions, while cancellations and daily scheduling patterns add further complexity.\nUsing 611,132 flight records from June 2024, this project explores these patterns through SQL analysis and data visualization.\nRather than simply identifying the largest numbers, the goal is to understand what these metrics reveal and where their interpretation requires caution."
+  },
+  {
+    "objectID": "index.html#four-questions-one-story",
+    "href": "index.html#four-questions-one-story",
+    "title": "Overview",
+    "section": "Four Questions, One Story",
+    "text": "Four Questions, One Story"
+  },
+  {
+    "objectID": "index.html#four-questions-one-story-1",
+    "href": "index.html#four-questions-one-story-1",
+    "title": "Overview",
+    "section": "Four Questions, One Story",
+    "text": "Four Questions, One Story\n\n\n  \n    01 / AIRLINES\n    How Late Can a Flight Be?\n    Comparing extreme departure delays and early departures across airlines.\n  \n\n  \n    02 / AIRPORTS\n    Where Do Delays Concentrate?\n    Examining the airports with the highest average departure delays.\n  \n\n  \n    03 / CANCELLATIONS\n    Why Do Flights Get Canceled?\n    Exploring cancellation patterns and the most frequently reported reasons.\n  \n\n  \n    04 / DAILY PATTERNS\n    When Is the Sky Busiest?\n    Investigating weekday activity and three-day moving averages."
+  },
+  {
+    "objectID": "index.html#a-few-numbers-worth-exploring",
+    "href": "index.html#a-few-numbers-worth-exploring",
+    "title": "Overview",
+    "section": "A Few Numbers Worth Exploring",
+    "text": "A Few Numbers Worth Exploring\n\n7,876 flights were canceled in June 2024.\nAlthough cancellations represented only 1.29% of recorded flights, understanding where and why they occurred provides important operational context.\n\n\nSunday had the highest monthly flight count.\nHowever, June 2024 contained five Sundays and five Saturdays. Adjusting for the number of calendar occurrences provides a more meaningful comparison of typical daily flight activity."
+  },
+  {
+    "objectID": "index.html#from-raw-data-to-insights",
+    "href": "index.html#from-raw-data-to-insights",
+    "title": "Overview",
+    "section": "From Raw Data to Insights",
+    "text": "From Raw Data to Insights\nThe project combines cloud database infrastructure, SQL analysis, and reproducible data visualization.\nData pipeline:\n\nDownload flight records from the Bureau of Transportation Statistics.\nUpload the dataset to Amazon EC2.\nImport the fact table into Amazon RDS MySQL.\nJoin airline, airport, weekday, and cancellation dimension tables.\nPreserve missing numeric values and validate data quality.\nAnalyze the records using SQL aggregations, common table expressions, and window functions.\nVisualize findings using Python and Quarto."
+  },
+  {
+    "objectID": "index.html#data-and-methodology",
+    "href": "index.html#data-and-methodology",
+    "title": "Overview",
+    "section": "Data and Methodology",
+    "text": "Data and Methodology\nSource: U.S. Bureau of Transportation Statistics, Airline On-Time Performance Dataset.\nPeriod: June 1–30, 2024.\nObservations: 611,132 flight records.\nTechnologies: AWS EC2, Amazon RDS, MySQL, Python, pandas, Matplotlib, and Quarto.\nImportant limitation: This project describes flight performance during one month. The findings should not be interpreted as long-term airline rankings or causal explanations for delays.\n\nBuilt as a Data Science & Analytics project."
+  },
+  {
+    "objectID": "cancellations.html",
+    "href": "cancellations.html",
+    "title": "Flight Cancellations",
+    "section": "",
+    "text": "Flight cancellations can disrupt travel plans and create additional operational challenges for airlines.\nWe begin by examining the overall cancellation rate among flights recorded in June 2024.\n\n\n\n\n\nShare of canceled and non-canceled flights\n\n\n\n\nKey finding: Of 611,132 flight records, 7,876 were canceled, representing approximately 1.29% of all recorded flights.\nAlthough cancellations account for a relatively small share of total flights, they can still represent substantial disruption for passengers."
+  },
+  {
+    "objectID": "cancellations.html#how-common-were-flight-cancellations",
+    "href": "cancellations.html#how-common-were-flight-cancellations",
+    "title": "Flight Cancellations",
+    "section": "",
+    "text": "Flight cancellations can disrupt travel plans and create additional operational challenges for airlines.\nWe begin by examining the overall cancellation rate among flights recorded in June 2024.\n\n\n\n\n\nShare of canceled and non-canceled flights\n\n\n\n\nKey finding: Of 611,132 flight records, 7,876 were canceled, representing approximately 1.29% of all recorded flights.\nAlthough cancellations account for a relatively small share of total flights, they can still represent substantial disruption for passengers."
+  },
+  {
+    "objectID": "cancellations.html#what-were-the-most-common-cancellation-reasons",
+    "href": "cancellations.html#what-were-the-most-common-cancellation-reasons",
+    "title": "Flight Cancellations",
+    "section": "What Were the Most Common Cancellation Reasons?",
+    "text": "What Were the Most Common Cancellation Reasons?\nThe following analysis identifies the most frequent cancellation reason at each departure airport.\n\n\n\n\n\nDistribution of leading cancellation reasons across airports\n\n\n\n\nThis chart shows how many airports had each reason as their most frequently recorded cancellation cause.\nIt does not represent the total number of cancellations attributed to each cause nationwide."
+  },
+  {
+    "objectID": "cancellations.html#which-airports-had-the-most-cancellations-for-their-leading-reason",
+    "href": "cancellations.html#which-airports-had-the-most-cancellations-for-their-leading-reason",
+    "title": "Flight Cancellations",
+    "section": "Which Airports Had the Most Cancellations for Their Leading Reason?",
+    "text": "Which Airports Had the Most Cancellations for Their Leading Reason?\n\n\n\n\n\nTop 15 airports by cancellations attributed to their leading reason\n\n\n\n\n\nAirport-Level Cancellation Details\n\n\n\n\n\n\n\n\n\nAirport_Name\nCancellation_Reason\nCancellation_Count\n\n\n\n\n0\nDallas/Fort Worth, TX: Dallas/Fort Worth Inter...\nWeather\n345\n\n\n1\nMiami, FL: Miami International\nWeather\n300\n\n\n2\nCharlotte, NC: Charlotte Douglas International\nWeather\n246\n\n\n3\nNew York, NY: LaGuardia\nWeather\n222\n\n\n4\nNew York, NY: John F. Kennedy International\nNational Air System\n209\n\n\n5\nPhiladelphia, PA: Philadelphia International\nWeather\n192\n\n\n6\nChicago, IL: Chicago O'Hare International\nWeather\n171\n\n\n7\nNewark, NJ: Newark Liberty International\nWeather\n171\n\n\n8\nFort Lauderdale, FL: Fort Lauderdale-Hollywood...\nWeather\n144\n\n\n9\nWashington, DC: Ronald Reagan Washington National\nWeather\n113\n\n\n10\nBoston, MA: Logan International\nWeather\n100\n\n\n11\nDenver, CO: Denver International\nCarrier\n92\n\n\n12\nOrlando, FL: Orlando International\nWeather\n79\n\n\n13\nHouston, TX: George Bush Intercontinental/Houston\nWeather\n77\n\n\n14\nAtlanta, GA: Hartsfield-Jackson Atlanta Intern...\nWeather\n73\n\n\n15\nLas Vegas, NV: McCarran International\nCarrier\n58\n\n\n16\nLos Angeles, CA: Los Angeles International\nCarrier\n56\n\n\n17\nRaleigh/Durham, NC: Raleigh-Durham International\nWeather\n53\n\n\n18\nSeattle, WA: Seattle/Tacoma International\nCarrier\n51\n\n\n19\nDetroit, MI: Detroit Metro Wayne County\nWeather\n48"
+  },
+  {
+    "objectID": "cancellations.html#interpretation-and-limitations",
+    "href": "cancellations.html#interpretation-and-limitations",
+    "title": "Flight Cancellations",
+    "section": "Interpretation and Limitations",
+    "text": "Interpretation and Limitations\nThe airport-level results reveal differences in the most frequently recorded cancellation reasons.\nHowever, several limitations should be considered:\n\nThe analysis covers June 2024 only.\nAirports differ substantially in flight volume.\nQ6b identifies only the leading reason for each airport.\nCancellation counts should not be interpreted as cancellation rates without considering total flights.\nThe results describe recorded cancellation reasons, not necessarily the underlying causes of disruption."
+  },
+  {
+    "objectID": "cancellations.html#data-source",
+    "href": "cancellations.html#data-source",
+    "title": "Flight Cancellations",
+    "section": "Data Source",
+    "text": "Data Source\nU.S. Bureau of Transportation Statistics, Airline On-Time Performance, June 2024."
+  },
+  {
+    "objectID": "airports.html",
+    "href": "airports.html",
+    "title": "Airport Performance",
+    "section": "",
+    "text": "Flight delays vary across airports because of operational conditions, traffic patterns, weather, and other factors.\nWe examine the airport with the highest average departure delay and compare airport-level delays across airlines.\n\n\n\n\n\nAirport with the highest average departure delay, June 2024\n\n\n\n\nKey finding: Henry E. Rohlsen Airport (STX) in Christiansted, U.S. Virgin Islands, recorded the highest average departure delay at 61.55 minutes.\nFor this calculation, early departures were counted as zero-minute delays.\nHowever, this result should not be interpreted as evidence that STX is consistently the least reliable airport. A small number of flights or unusually severe delays may significantly affect its average."
+  },
+  {
+    "objectID": "airports.html#where-are-departure-delays-the-worst",
+    "href": "airports.html#where-are-departure-delays-the-worst",
+    "title": "Airport Performance",
+    "section": "",
+    "text": "Flight delays vary across airports because of operational conditions, traffic patterns, weather, and other factors.\nWe examine the airport with the highest average departure delay and compare airport-level delays across airlines.\n\n\n\n\n\nAirport with the highest average departure delay, June 2024\n\n\n\n\nKey finding: Henry E. Rohlsen Airport (STX) in Christiansted, U.S. Virgin Islands, recorded the highest average departure delay at 61.55 minutes.\nFor this calculation, early departures were counted as zero-minute delays.\nHowever, this result should not be interpreted as evidence that STX is consistently the least reliable airport. A small number of flights or unusually severe delays may significantly affect its average."
+  },
+  {
+    "objectID": "airports.html#which-airports-experience-the-highest-delays-for-each-airline",
+    "href": "airports.html#which-airports-experience-the-highest-delays-for-each-airline",
+    "title": "Airport Performance",
+    "section": "Which Airports Experience the Highest Delays for Each Airline?",
+    "text": "Which Airports Experience the Highest Delays for Each Airline?\nThe airport with the worst average delay can differ substantially from one airline to another.\n\n\n\n\n\nHighest average departure-delay airport for each airline\n\n\n\n\n\nAirport details by airline\nThe table below provides the corresponding airport for each airline in the visualization.\n\n\n\n\n\n\n\n\n\nAirline_Name\nAirport_Name\nAvg_Departure_Delay\n\n\n\n\n0\nSkyWest Airlines Inc.\nHartford, CT: Bradley International\n264.20\n\n\n1\nFrontier Airlines Inc.\nNewark, NJ: Newark Liberty International\n181.25\n\n\n2\nJetBlue Airways\nDallas/Fort Worth, TX: Dallas/Fort Worth Inter...\n128.77\n\n\n3\nAmerican Airlines Inc.\nBirmingham, AL: Birmingham-Shuttlesworth Inter...\n116.22\n\n\n4\nPSA Airlines Inc.\nFayetteville, AR: Northwest Arkansas Regional\n104.00\n\n\n5\nEnvoy Air\nLake Charles, LA: Lake Charles Regional\n94.50\n\n\n6\nAllegiant Air\nGreensboro/High Point, NC: Piedmont Triad Inte...\n92.56\n\n\n7\nRepublic Airline\nRoanoke, VA: Roanoke Blacksburg Regional Woodr...\n87.79\n\n\n8\nEndeavor Air Inc.\nRapid City, SD: Rapid City Regional\n84.50\n\n\n9\nSpirit Air Lines\nNorfolk, VA: Norfolk International\n71.00\n\n\n10\nUnited Air Lines Inc.\nAguadilla, PR: Rafael Hernandez\n62.29\n\n\n11\nHawaiian Airlines Inc.\nSeattle, WA: Seattle/Tacoma International\n60.19\n\n\n12\nDelta Air Lines Inc.\nJuneau, AK: Juneau International\n45.91\n\n\n13\nAlaska Airlines Inc.\nSanta Rosa, CA: Charles M. Schulz - Sonoma County\n28.83\n\n\n14\nSouthwest Airlines Co.\nSeattle, WA: Seattle/Tacoma International\n23.71"
+  },
+  {
+    "objectID": "airports.html#what-do-these-findings-tell-us",
+    "href": "airports.html#what-do-these-findings-tell-us",
+    "title": "Airport Performance",
+    "section": "What Do These Findings Tell Us?",
+    "text": "What Do These Findings Tell Us?\nAirport delays are not distributed uniformly across airlines or locations. Differences in routes, flight volume, weather, and operational conditions may contribute to these patterns.\nImportantly, the results represent the highest observed average delay for each airline rather than its overall network performance.\n\nLimitations\n\nThe analysis covers June 2024 only.\nAverage delays can be sensitive to small sample sizes.\nQ4 treats early departures as zero-minute delays.\nQ5 uses the recorded departure delays, including negative values for early departures.\nThese descriptive comparisons do not establish the underlying causes of delays."
+  },
+  {
+    "objectID": "airports.html#data-source",
+    "href": "airports.html#data-source",
+    "title": "Airport Performance",
+    "section": "Data Source",
+    "text": "Data Source\nU.S. Bureau of Transportation Statistics, Airline On-Time Performance, June 2024."
+  },
+  {
+    "objectID": "daily-trends.html",
+    "href": "daily-trends.html",
+    "title": "Daily Flight Patterns",
+    "section": "",
+    "text": "Airline schedules and flight activity vary throughout the week. Understanding these patterns helps reveal when airports and airlines handle the greatest flight volumes.\nUsing U.S. airline on-time performance data from June 2024, this analysis examines:\n\nWhich days of the week recorded the most flights?\nHow did daily flight volume change throughout June?\nWhat patterns become visible through a three-day moving average?"
+  },
+  {
+    "objectID": "daily-trends.html#introduction",
+    "href": "daily-trends.html#introduction",
+    "title": "Daily Flight Patterns",
+    "section": "",
+    "text": "Airline schedules and flight activity vary throughout the week. Understanding these patterns helps reveal when airports and airlines handle the greatest flight volumes.\nUsing U.S. airline on-time performance data from June 2024, this analysis examines:\n\nWhich days of the week recorded the most flights?\nHow did daily flight volume change throughout June?\nWhat patterns become visible through a three-day moving average?"
+  },
+  {
+    "objectID": "daily-trends.html#which-day-of-the-week-is-the-busiest",
+    "href": "daily-trends.html#which-day-of-the-week-is-the-busiest",
+    "title": "Daily Flight Patterns",
+    "section": "1. Which Day of the Week Is the Busiest?",
+    "text": "1. Which Day of the Week Is the Busiest?\nWe first rank weekdays by the total number of flights recorded in June 2024.\n\n\n\n\n\nTotal flight records by weekday, June 2024\n\n\n\n\n\nKey Finding: Weekend Flight Activity\n\n\nSunday ranked first with 103,503 flights.\nTuesday recorded the fewest flights, with 79,487 flights.\n\n\nSunday recorded the highest total flight volume in June 2024, with 103,503 flights, followed by Saturday with 93,728 flights.\nHowever, these totals require careful interpretation. June 2024 contained five Saturdays and five Sundays, compared with four occurrences of most weekdays. Consequently, the higher weekend totals may partly reflect the number of calendar occurrences rather than consistently greater daily flight activity.\nTo investigate this distinction, we can normalize flight totals by the number of occurrences of each weekday."
+  },
+  {
+    "objectID": "daily-trends.html#average-flights-per-calendar-weekday",
+    "href": "daily-trends.html#average-flights-per-calendar-weekday",
+    "title": "Daily Flight Patterns",
+    "section": "2. Average Flights per Calendar Weekday",
+    "text": "2. Average Flights per Calendar Weekday\n\n\n\n\n\nAverage number of flights per occurrence of each weekday\n\n\n\n\n\nWhy This Adjustment Matters\nThe first chart answers the assignment question by ranking total flights by weekday. The normalized chart provides a complementary perspective by accounting for differences in how many times each weekday occurred during June.\nThis distinction helps separate the effect of calendar structure from differences in typical daily flight volume."
+  },
+  {
+    "objectID": "daily-trends.html#how-did-flight-volume-change-throughout-june",
+    "href": "daily-trends.html#how-did-flight-volume-change-throughout-june",
+    "title": "Daily Flight Patterns",
+    "section": "3. How Did Flight Volume Change Throughout June?",
+    "text": "3. How Did Flight Volume Change Throughout June?\nWe next examine daily flight volume and its three-day moving average.\nA moving average smooths short-term fluctuations and makes underlying patterns easier to interpret.\n\n\n\n\n\nDaily flights and three-day moving average, June 2024\n\n\n\n\n\nPeak and Lowest-Volume Days\n\n\nHighest flight volume: June 21, 2024, with 21,235 flights.\nLowest flight volume: June 01, 2024, with 17,831 flights."
+  },
+  {
+    "objectID": "daily-trends.html#understanding-the-three-day-moving-average",
+    "href": "daily-trends.html#understanding-the-three-day-moving-average",
+    "title": "Daily Flight Patterns",
+    "section": "4. Understanding the Three-Day Moving Average",
+    "text": "4. Understanding the Three-Day Moving Average\nThe moving average was calculated in MySQL using a window function:\nAVG(Total_Flights) OVER (\n    ORDER BY FlightDate\n    ROWS BETWEEN 2 PRECEDING AND CURRENT ROW\n)\nEach result represents the average number of flights for the current day and the preceding two days.\nFor the first two dates in the dataset, the average uses only available observations.\nThe moving average helps identify broader fluctuations in flight activity without being overly influenced by individual daily changes."
+  },
+  {
+    "objectID": "daily-trends.html#discussion-and-limitations",
+    "href": "daily-trends.html#discussion-and-limitations",
+    "title": "Daily Flight Patterns",
+    "section": "5. Discussion and Limitations",
+    "text": "5. Discussion and Limitations\nSeveral important considerations influence the interpretation of these findings.\n\nCalendar effects: Different weekdays appear a different number of times within June 2024.\nLimited observation period: A single month cannot establish long-term seasonal trends.\nFlight records versus passengers: The analysis counts flights, not individual travelers.\nMoving average limitations: Smoothing can obscure sudden changes in daily flight activity.\n\nOverall, weekday comparisons and moving-average analysis provide complementary perspectives on how flight activity varies across the month."
+  },
+  {
+    "objectID": "daily-trends.html#data-source",
+    "href": "daily-trends.html#data-source",
+    "title": "Daily Flight Patterns",
+    "section": "Data Source",
+    "text": "Data Source\nU.S. Bureau of Transportation Statistics (BTS), Airline On-Time Performance Dataset, June 2024.\nAnalysis performed using Amazon RDS MySQL, SQL window functions, Python, pandas, Matplotlib, and Quarto."
+  }
+]

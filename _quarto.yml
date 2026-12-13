@@ -1,0 +1,41 @@
+
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Flying on Time?"
+  description: "A data-driven exploration of U.S. airline performance in June 2024."
+
+  navbar:
+    background: "#FFFFFF"
+    foreground: "#162C40"
+    pinned: true
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: airlines.qmd
+        text: Airlines
+      - href: airports.qmd
+        text: Airports
+      - href: cancellations.qmd
+        text: Cancellations
+      - href: daily-trends.qmd
+        text: Daily Trends
+
+  page-footer:
+    center: "Flying on Time? | U.S. Airline Performance | June 2024"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: right
+    smooth-scroll: true
+    code-fold: true
+    page-layout: article
+
+execute:
+  warning: false
+  message: false
